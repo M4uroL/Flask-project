@@ -44,25 +44,25 @@ A web application for managing inventory, built with **Flask** and **MySQL**. It
 ├── run.py          # Application entry point
 └── README.md
 
-🚀 Getting Started
+##🚀 Getting Started
 Prerequisites
 
 Make sure you have the following installed:
 
-    Python 3
-    MySQL
-    Git
+   - Python 3
+   - MySQL
+   - Git
 
 1. Clone the repository
 bash
 
-git clone https://github.com/M4uroL/Flask-project.git
-cd Flask-project
+- git clone https://github.com/M4uroL/Flask-project.git
+- cd Flask-project
 
 2. Create a virtual environment
 
-Linux/macOS
-bash
+- Linux/macOS
+- bash
 
 python3 -m venv .venv
 source .venv/bin/activate
@@ -96,7 +96,7 @@ bash
 python run.py
 
 The local address and port are determined by the application configuration.
-🤝 Contributing
+##🤝 Contributing
 
 Contributors are welcome! You can help improve the project by fixing bugs, adding features, improving documentation, or suggesting ideas.
 
@@ -106,7 +106,7 @@ Contributors are welcome! You can help improve the project by fixing bugs, addin
     Submit a pull request with a clear description of your changes.
 
 Please keep contributions focused and include any relevant setup or testing notes.
-🗺️ Roadmap
+##🗺️ Roadmap
 
 Potential improvements include:
 
