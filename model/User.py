@@ -1,8 +1,10 @@
+from flask_login import UserMixin
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy.orm import relationship
 from config import app_config, app_active
 from model.Role import Role
 from passlib.hash import pbkdf2_sha256
+from sqlalchemy import func
 
 config = app_config[app_active]
 db = SQLAlchemy(config.APP)
@@ -22,26 +24,39 @@ class User(db.Model):
     role=db.Column(db.Integer,db.ForeignKey(Role.id),nullable=False)
 
     funcao=relationship(Role)
+    
     def __repr__(self):
         return '%s - %s' % (self.id, self.username)
     
     def get_user_by_email(self):
-        """
-        Construirei depois
-        """
-        return ''
+        try:
+            res = db.session.query(User).filter(User.email==self.email).first()
+        except Exception as e:
+            res = None
+            print(e)
+        finally:
+            db.session.close()
+        return res
 
     def get_user_by_id(self):
-        """
-        Construiremos depois
-        """
-        return ''
+        try:
+            res = db.session.query(User).filter(User.id==self.id).first()
+        except Exception as e:
+            res = None
+            print(e)
+        finally:
+            db.session.close()
+        return res
 
     def update(self, obj):
-        """
-        Construiremos essa função capítulos depois
-        """
-        return ''
+       try:
+            res = db.session.query(User).filter(User.id == self.id).update(obj)
+            db.session.commit()
+            return True
+       except Exception as e: 
+           print(e)
+           db.session.rollback()
+           return False
 
     def hash_password(self, password):
         try:
@@ -57,3 +72,27 @@ class User(db.Model):
             return pbkdf2_sha256.verify(password_no_hash, password_database)
         except ValueError:
             return False
+        
+    def get_total_users(self):
+        try:
+            res = db.session.query(func.count(User.id)).first()
+        except Exception as e:
+            res = []
+            print(e)
+        finally:
+            db.session.close()
+            return res
+
+
+    def get_user_by_recovery(self):
+    try:
+        res = db.session.query(User).filter(User.recovery_code==self.recovery_code).first()
+    except Exception as e:
+        res = None
+        print(e)
+    finally:
+        db.session.close()
+        return res
+"""Esse método já existe, complete-o
+conforme o exemplo a seguir"""
+def update(self, obj):

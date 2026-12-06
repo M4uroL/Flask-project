@@ -2,13 +2,39 @@
 from flask_admin.contrib.sqla import ModelView
 from flask_admin import AdminIndexView, expose
 from config import app_config, app_active
+from model.User import User
+from model.Category import Category
+from model.Product import Product
+from flask_login import current_user
+from flask import redirect
 
 config = app_config[app_active]
 
 class HomeView(AdminIndexView):
+    extra_css = [config.URL_MAIN +'static/css/home.css','https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css']
     @expose('/')
     def index(self):
-        return self.render('home_admin.html', data={'username': 'Mauro de Lima'})
+        user_model = User()
+        category_model = Category()
+        product_model = Product()
+        users = user_model.get_total_users()
+        categories = category_model.get_total_categories()
+        products = product_model.get_total_products()
+        last_products = product_model.get_last_products()
+        return self.render('home_admin.html', report={
+            'users': users[0],
+            'categories': categories[0],
+            'products': products[0]
+        }, last_products=last_products)
+
+    def is_accessible(self):
+        return current_user.is_authenticated
+    
+    def inaccessible_callback(self, name, **kwargs):
+        if current_user.is_authenticated:
+            return redirect('/admin')
+        else:
+            return redirect('/login')
 
 class UserView(ModelView):
     column_labels = {
@@ -33,9 +59,7 @@ class UserView(ModelView):
     
     form_widget_args = {
     'password': {
-    'type': 'password'
-        }
-    }
+    'type': 'password'}}
     
     can_set_page_size = True
     can_view_details = True
@@ -57,3 +81,85 @@ class UserView(ModelView):
                 User.set_password(form.password.data)
             else:
                 del form.password
+                
+    def is_accessible(self):
+        if current_user.is_authenticated:
+            role = current_user.role
+            if role == 1:
+                self.can_create = True
+                self.can_edit = True
+                self.can_delete = True
+                return current_user.is_authenticated
+    
+    def inaccessible_callback(self, name, **kwargs):
+        if current_user.is_authenticated:
+            return redirect('/admin')
+        else:
+            return redirect('/login')
+
+class RoleView(ModelView):
+
+    def is_accessible(self):
+        if current_user.is_authenticated:
+            role = current_user.role
+            if role == 1:
+            self.can_create = True
+            self.can_edit = True
+            self.can_delete = True
+            return current_user.is_authenticated
+    
+    def inaccessible_callback(self, name, **kwargs):
+        if current_user.is_authenticated:
+            return redirect('/admin')
+        else:
+            return redirect('/login')
+        
+class CategoryView(ModelView):
+    can_view_details = True
+    
+    def is_accessible(self):
+        if current_user.is_authenticated:
+            role = current_user.role
+            if role == 1:
+                self.can_create = True
+                self.can_edit = True
+                self.can_delete = True
+                return current_user.is_authenticated
+            elif role == 2:
+                self.can_create = True
+                self.can_edit = True
+                self.can_delete = True
+
+        return current_user.is_authenticated
+    
+    def inaccessible_callback(self, name, **kwargs):
+        if current_user.is_authenticated:
+            return redirect('/admin')
+        else:
+            return redirect('/login')
+        
+class ProductView(ModelView):
+
+    def is_accessible(self):
+        if current_user.is_authenticated:
+            role = current_user.role
+            if role == 1:
+                self.can_create = True
+                self.can_edit = True
+                self.can_delete = True
+            elif role == 2:
+                self.can_create = True
+                self.can_edit = True
+                self.can_delete = True
+            elif role == 3:
+                self.can_create = True
+                self.can_edit = True
+                self.can_delete = False
+                
+        return current_user.is_authenticated
+    
+    def inaccessible_callback(self, name, **kwargs):
+        if current_user.is_authenticated:
+            return redirect('/admin')
+        else:
+            return redirect('/login')

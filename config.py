@@ -8,12 +8,12 @@ class Config(object):
     ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
     APP = None
     SQLALCHEMY_DATABASE_URI ='mysql+mysqldb://user:passwd@host:port/database'
-#Preencha com os dados do seu banco de dados
-# User - Usuário do banco
-# Passwd - Senha do usuário
-# Host - Geralmente no local fica localhost
-# Port - Geralmente 3306 no mysql
-# Database - Nome do banco de dado
+
+    SENDGRID_API_KEY = 'API_KEY'
+
+
+
+
 
 class DevelopmentConfig(Config):
     TESTING = True
@@ -25,7 +25,7 @@ class DevelopmentConfig(Config):
 class TestingConfig(Config):
     TESTING = True
     DEBUG = True
-    IP_HOST = 'localhost' # Aqui geralmente é um IP de um servidor na nuvem e não o endereço da máquina local
+    IP_HOST = 'localhost'
     PORT_HOST = 5000
     URL_MAIN = 'http://%s:%s/' % (IP_HOST, PORT_HOST)
 
@@ -33,7 +33,7 @@ class TestingConfig(Config):
 class ProductionConfig(Config):
     DEBUG = False
     TESTING = False
-    IP_HOST = 'localhost' # Aqui geralmente é um IP de um servidor na nuvem e não o endereço da máquina local
+    IP_HOST = 'localhost'
     PORT_HOST = 8080
     URL_MAIN = 'http://%s:%s/' % (IP_HOST, PORT_HOST)
 
