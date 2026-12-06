@@ -43,6 +43,7 @@ A web application for managing inventory, built with **Flask** and **MySQL**. It
 ├── migrate.py      # Database schema or migration script
 ├── run.py          # Application entry point
 └── README.md
+```
 
 ##🚀 Getting Started
 Prerequisites
@@ -64,38 +65,38 @@ bash
 - Linux/macOS
 - bash
 
-python3 -m venv .venv
-source .venv/bin/activate
+- python3 -m venv .venv
+- source .venv/bin/activate
 
-Windows PowerShell
-powershell
+- Windows PowerShell
+- powershell
 
-py -m venv .venv
-.venv\Scripts\Activate.ps1
+- py -m venv .venv
+- .venv\Scripts\Activate.ps1
 
 3. Install dependencies
 
-If the repository includes a requirements.txt file:
-bash
+- If the repository includes a requirements.txt file:
+- bash
 
-pip install -r requirements.txt
+- pip install -r requirements.txt
 
-If it does not, install the dependencies required by the project and add them to a requirements.txt file so that other contributors can set up the project consistently.
+- If it does not, install the dependencies required by the project and add them to a requirements.txt file so that other contributors can set up the project consistently.
 4. Configure the database
 
-    Create a MySQL database for the application.
-    Update config.py with the database connection settings expected by the application.
-    Keep passwords and other secrets out of committed files. Use environment variables or a local .env file, and make sure .env is excluded from version control.
-    Set up or update the database schema using the project’s migration process.
+  -  Create a MySQL database for the application.
+  -  Update config.py with the database connection settings expected by the application.
+  -  Keep passwords and other secrets out of committed files. Use environment variables or a local .env file, and make sure .env is excluded from version control.
+  -  Set up or update the database schema using the project’s migration process.
 
-    The exact configuration keys and database setup commands depend on the implementation in config.py, app.py, and migrate.py.
+  -  The exact configuration keys and database setup commands depend on the implementation in config.py, app.py, and migrate.py.
 
 5. Run the application
-bash
+- bash
 
-python run.py
+- python run.py
 
-The local address and port are determined by the application configuration.
+- The local address and port are determined by the application configuration.
 ##🤝 Contributing
 
 Contributors are welcome! You can help improve the project by fixing bugs, adding features, improving documentation, or suggesting ideas.
